@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Empresa - SICIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-slate-800 bg-slate-50 min-h-screen flex flex-col">
+    <header class="bg-white border-b border-slate-200 px-6 py-3 flex justify-between items-center sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+            <div class="h-8 w-8 bg-blue-600 rounded flex items-center justify-center text-white"><i class="fas fa-cube"></i></div>
+            <div><h1 class="font-bold leading-tight">SICIT Empresa</h1></div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="header-username" class="text-sm font-medium">Usuario</span>
+            <button onclick="app.logout()" class="text-slate-400 hover:text-red-500"><i class="fas fa-power-off"></i></button>
+        </div>
+    </header>
+    <div class="bg-white border-b border-slate-200 px-6 py-6 shadow-sm">
+        <div class="max-w-4xl mx-auto relative flex justify-between">
+            <div class="timeline-connector"></div>
+            <div class="timeline-step active" id="step-1"><div class="timeline-icon w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold bg-white">1</div></div>
+            <div class="timeline-step" id="step-2"><div class="timeline-icon w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold bg-white">2</div></div>
+            <div class="timeline-step" id="step-3"><div class="timeline-icon w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold bg-white">3</div></div>
+            <div class="timeline-step" id="step-4"><div class="timeline-icon w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold bg-white">4</div></div>
+        </div>
+    </div>
+    <main class="flex-grow p-8 max-w-5xl mx-auto w-full fade-in">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-slate-800">Panel de Exportación</h2>
+            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">Lote Activo</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2"><i class="fas fa-search text-blue-500"></i> Clasificación Arancelaria</h3>
+                    <div class="grid md:grid-cols-1 gap-4 mb-3">
+                        <div class="relative">
+                            <label class="text-xs font-bold text-slate-500 uppercase mb-1 block">Seleccionar Posición NCM</label>
+                            <select id="ncm-select" onchange="app.empresaNCM()" class="w-full p-2.5 border border-slate-300 rounded bg-slate-50 outline-none text-sm">
+                                <option value="" disabled selected>Seleccione un producto...</option>
+                                <option value="0805.10.00">0805.10.00 - Naranjas frescas</option>
+                                <option value="0805.50.10">0805.50.10 - Limones (Citrus limon)</option>
+                            </select>
+                            <i class="fas fa-check-circle text-green-500 absolute right-8 top-9 hidden" id="ncm-check"></i>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase mb-1 block">Descripción</label>
+                            <input type="text" id="ncm-description" class="w-full p-2.5 border rounded bg-slate-100 text-slate-600 text-sm font-medium" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2"><i class="fas fa-file-upload text-blue-500"></i> Documentación</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 border rounded-lg bg-slate-50 hover:bg-white transition" id="row-factura">
+                            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded bg-white border flex items-center justify-center text-slate-400"><i class="fas fa-file-invoice"></i></div><div><p class="font-medium text-sm">Factura Comercial</p><p class="text-xs text-slate-500 status-text">Pendiente</p></div></div>
+                            <button onclick="app.uploadFile('factura')" class="text-xs bg-white border border-slate-300 text-slate-600 px-3 py-1.5 rounded">Cargar</button>
+                        </div>
+                        <div class="flex items-center justify-between p-3 border rounded-lg bg-slate-50 hover:bg-white transition" id="row-packing">
+                            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded bg-white border flex items-center justify-center text-slate-400"><i class="fas fa-box-open"></i></div><div><p class="font-medium text-sm">Packing List</p><p class="text-xs text-slate-500 status-text">Pendiente</p></div></div>
+                            <!-- Redirige al formulario de carga -->
+                            <button onclick="window.location.href='packing_list.html'" class="text-xs bg-white border border-slate-300 text-slate-600 px-3 py-1.5 rounded">Cargar</button>
+                        </div>
+                        <div class="flex items-center justify-between p-3 border rounded-lg bg-slate-50 hover:bg-white transition" id="row-origen">
+                            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded bg-white border flex items-center justify-center text-slate-400"><i class="fas fa-certificate"></i></div><div><p class="font-medium text-sm">Certificado Origen</p><p class="text-xs text-slate-500 status-text">Pendiente</p></div></div>
+                            <button onclick="app.uploadFile('origen')" class="text-xs bg-white border border-slate-300 text-slate-600 px-3 py-1.5 rounded">Cargar</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="btn-solicitar-senasa" onclick="app.solicitarSenasa()" disabled class="w-full py-4 rounded-xl font-bold shadow-sm bg-slate-200 text-slate-400 cursor-not-allowed"><i class="fas fa-paper-plane"></i> SOLICITAR CONTROL A SENASA</button>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-700 mb-4 text-sm uppercase border-b pb-2">Estado del Trámite</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center"><span class="text-sm text-slate-600">Solicitud SENASA</span><span id="status-badge-senasa" class="text-xs font-bold bg-slate-100 text-slate-500 px-2 py-1 rounded">No Iniciado</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

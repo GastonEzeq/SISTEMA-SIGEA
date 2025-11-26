@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transporte - SICIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-slate-800 bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="bg-white border-b border-slate-200 px-6 py-3 flex justify-between items-center sticky top-0 z-20 shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="h-8 w-8 bg-orange-500 rounded flex items-center justify-center text-white"><i class="fas fa-truck-moving"></i></div>
+            <div>
+                <h1 class="font-bold leading-tight text-slate-800">SICIT Logística</h1>
+                <p class="text-xs text-slate-500">Operador de Transporte Internacional</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="header-username" class="text-sm font-medium bg-orange-50 text-orange-700 px-3 py-1 rounded-full border border-orange-100">Logística Rápida S.A.</span>
+            <button onclick="app.logout()" class="text-slate-400 hover:text-red-500 transition" title="Cerrar Sesión"><i class="fas fa-power-off"></i></button>
+        </div>
+    </header>
+
+    <main class="flex-grow p-6 md:p-8 max-w-6xl mx-auto w-full fade-in space-y-6">
+        
+        <!-- SECCIÓN 1: ESTADO DEL VIAJE (Timeline de Ruta) -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-bold text-slate-700"><i class="fas fa-map-marked-alt text-orange-500 mr-2"></i> Hoja de Ruta #99201</h2>
+                <div class="flex gap-2">
+                    <select id="estado-vehiculo" onchange="app.transporteEstado()" class="bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5 outline-none">
+                        <option selected>En Planta (Carga)</option>
+                        <option>En Tránsito a Frontera</option>
+                        <option>En Zona Primaria (Aduana)</option>
+                        <option>Liberado / Cruzando</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Visualización de Ruta -->
+            <div class="relative px-4">
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-200 -translate-y-1/2 z-0"></div>
+                <div class="relative z-10 flex justify-between text-center">
+                    <!-- Origen -->
+                    <div class="bg-white p-2">
+                        <div class="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-2 border-2 border-green-500">
+                            <i class="fas fa-warehouse"></i>
+                        </div>
+                        <p class="text-xs font-bold">Tucumán</p>
+                        <p class="text-[10px] text-slate-400">Origen</p>
+                    </div>
+                    <!-- Tránsito -->
+                    <div class="bg-white p-2">
+                        <div class="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 border-4 border-white shadow-lg animate-pulse">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <p class="text-xs font-bold text-orange-600">En Tránsito</p>
+                        <p class="text-[10px] text-slate-400">RN 9 - Km 1200</p>
+                    </div>
+                    <!-- Frontera -->
+                    <div class="bg-white p-2">
+                        <div class="w-10 h-10 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-2 border-2 border-slate-300">
+                            <i class="fas fa-archway"></i>
+                        </div>
+                        <p class="text-xs font-bold">Paso de Jama</p>
+                        <p class="text-[10px] text-slate-400">Frontera</p>
+                    </div>
+                    <!-- Destino -->
+                    <div class="bg-white p-2">
+                        <div class="w-10 h-10 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-2 border-2 border-slate-300">
+                            <i class="fas fa-flag-checkered"></i>
+                        </div>
+                        <p class="text-xs font-bold">Chile</p>
+                        <p class="text-[10px] text-slate-400">Destino Final</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            
+            <!-- SECCIÓN 2: UNIDAD Y CHOFER -->
+            <section class="md:col-span-1 space-y-6">
+                <!-- Tarjeta Chofer -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-700 mb-4 border-b pb-2">Datos del Conductor</h3>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-12 w-12 rounded-full bg-slate-200 overflow-hidden">
+                            <i class="fas fa-user text-slate-400 text-4xl relative top-2 left-2"></i> 
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-800">Roberto Gómez</p>
+                            <p class="text-xs text-slate-500">Licencia: INT-992812</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Nacionalidad:</span>
+                            <span class="font-medium">Argentina</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Teléfono:</span>
+                            <span class="font-medium">+54 9 11 2233-4455</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Vehículo -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-orange-500">
+                    <h3 class="font-bold text-slate-700 mb-4">Unidad Asignada</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 text-sm mt-4">
+                        <div class="bg-slate-50 p-3 rounded border">
+                            <p class="text-xs text-slate-400 uppercase">Tractor</p>
+                            <p class="font-mono font-bold text-lg">AA 123 BB</p>
+                            <p class="text-xs text-slate-500">Scania R450</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded border">
+                            <p class="text-xs text-slate-400 uppercase">Semirremolque</p>
+                            <p class="font-mono font-bold text-lg">JJ 992 KK</p>
+                            <p class="text-xs text-slate-500">Frigorífico</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: DOCUMENTACIÓN -->
+            <section class="md:col-span-2 space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-700 flex items-center gap-2">
+                            <i class="fas fa-folder-open text-blue-500"></i> Documentación de Viaje
+                        </h3>
+                        <span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded border border-blue-100">3 Pendientes</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- CRT -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 transition group">
+                            <div class="flex items-center gap-4">
+                                <div class="h-10 w-10 rounded bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+                                    <i class="fas fa-file-contract"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-800 group-hover:text-blue-600 transition">CRT (Carta de Porte)</p>
+                                    <p class="text-xs text-slate-500">Obligatorio para cruce fronterizo.</p>
+                                </div>
+                            </div>
+                            <button id="btn-crt" onclick="app.transporteCheck('crt')" class="px-4 py-2 text-sm font-medium text-blue-600 bg-white border border-blue-200 rounded hover:bg-blue-50 transition">
+                                Generar Digital
+                            </button>
+                        </div>
+
+                        <!-- MIC/DTA -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 transition group">
+                            <div class="flex items-center gap-4">
+                                <div class="h-10 w-10 rounded bg-purple-100 text-purple-600 flex items-center justify-center text-xl">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-800 group-hover:text-purple-600 transition">MIC / DTA</p>
+                                    <p class="text-xs text-slate-500">Manifiesto Internacional de Carga.</p>
+                                </div>
+                            </div>
+                            <button id="btn-mic" onclick="app.transporteCheck('mic')" class="px-4 py-2 text-sm font-medium text-purple-600 bg-white border border-purple-200 rounded hover:bg-purple-50 transition">
+                                Vincular
+                            </button>
+                        </div>
+
+                        <!-- SEGURO -->
+                        <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 transition group">
+                            <div class="flex items-center gap-4">
+                                <div class="h-10 w-10 rounded bg-green-100 text-green-600 flex items-center justify-center text-xl">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-800 group-hover:text-green-600 transition">Seguro Internacional</p>
+                                    <p class="text-xs text-slate-500">Póliza Mercosur vigente.</p>
+                                </div>
+                            </div>
+                            <button onclick="app.showToast('Póliza #9921-A Verificada', 'success')" class="px-4 py-2 text-sm font-medium text-green-600 bg-white border border-green-200 rounded hover:bg-green-50 transition">
+                                <i class="fas fa-check"></i> Verificado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASE DIGITAL (QR) -->
+                <div class="bg-slate-800 text-white p-6 rounded-xl shadow-lg flex flex-col md:flex-row items-center gap-6">
+                    <div class="bg-white p-2 rounded-lg">
+                        <!-- QR Placeholder -->
+                        <div class="w-32 h-32 bg-white flex items-center justify-center border-2 border-slate-200">
+                            <i class="fas fa-qrcode text-6xl text-slate-800"></i>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-left flex-grow">
+                        <h3 class="text-xl font-bold text-yellow-400 mb-1">Pase Digital de Frontera</h3>
+                        <p class="text-slate-300 text-sm mb-4">Presente este código en la garita de control unificado.</p>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="bg-slate-700 p-2 rounded">
+                                <span class="block text-slate-400 text-xs">Precinto</span>
+                                <span class="font-mono font-bold">P-00921</span>
+                            </div>
+                            <div class="bg-slate-700 p-2 rounded">
+                                <span class="block text-slate-400 text-xs">Canal</span>
+                                <span class="font-bold text-green-400">VERDE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+
+    <div id="toast-container"></div>
+    <!-- Vinculamos el mismo script para mantener la lógica -->
+    <script src="script.js"></script>
+</body>
+</html>

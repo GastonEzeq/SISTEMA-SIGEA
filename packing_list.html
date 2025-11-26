@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cargar Packing List - SICIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-slate-800 bg-slate-50 min-h-screen flex flex-col">
+
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center gap-4 sticky top-0 z-20 shadow-sm">
+        <button onclick="window.location.href='empresa.html'" class="text-slate-400 hover:text-slate-600 transition"><i class="fas fa-arrow-left text-xl"></i></button>
+        <h1 class="font-bold text-lg text-slate-800">Nuevo Packing List</h1>
+    </header>
+
+    <main class="flex-grow p-6 md:p-10 max-w-3xl mx-auto w-full fade-in">
+        <form onsubmit="app.savePackingForm(event)" class="space-y-6">
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="font-bold text-slate-700 mb-4 border-b pb-2 text-sm uppercase"><i class="fas fa-file-alt text-blue-500"></i> Datos Generales</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Número de Factura</label>
+                        <input type="text" id="factura-nro" required class="w-full p-2 border rounded outline-none focus:border-blue-500" placeholder="Ej: E-0001-00001234">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Fecha de Emisión</label>
+                        <input type="date" id="factura-fecha" required class="w-full p-2 border rounded outline-none focus:border-blue-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Lugar de Emisión</label>
+                        <input type="text" id="lugar-emision" required class="w-full p-2 border rounded outline-none focus:border-blue-500" placeholder="Ciudad, País">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="font-bold text-slate-700 mb-4 border-b pb-2 text-sm uppercase"><i class="fas fa-boxes text-orange-500"></i> Detalle de Carga</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Cant. Bultos</label>
+                        <input type="number" id="cant-bultos" required class="w-full p-2 border rounded outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Peso Bruto (kg)</label>
+                        <input type="number" id="peso-bruto" required class="w-full p-2 border rounded outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Peso Neto (kg)</label>
+                        <input type="number" id="peso-neto" required class="w-full p-2 border rounded outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Volumen (m³)</label>
+                        <input type="number" id="volumen" step="0.01" class="w-full p-2 border rounded outline-none focus:border-blue-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Tipo de Embalaje</label>
+                        <select id="tipo-embalaje" class="w-full p-2 border rounded bg-white outline-none focus:border-blue-500">
+                            <option>Cajas de Cartón Corrugado</option>
+                            <option>Pallets de Madera</option>
+                            <option>Bins Plásticos</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="font-bold text-slate-700 mb-4 border-b pb-2 text-sm uppercase"><i class="fas fa-list text-green-500"></i> Contenido</h2>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Descripción de Mercadería</label>
+                    <textarea id="mercaderia-desc" rows="3" class="w-full p-2 border rounded outline-none focus:border-blue-500"></textarea>
+                </div>
+            </div>
+
+            <div class="flex gap-4 pt-4">
+                <button type="button" onclick="window.location.href='empresa.html'" class="flex-1 bg-white border border-slate-300 text-slate-600 py-3 rounded-lg font-bold hover:bg-slate-50">Cancelar</button>
+                <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 shadow-lg flex justify-center gap-2">
+                    <i class="fas fa-save"></i> Guardar en DB
+                </button>
+            </div>
+        </form>
+    </main>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Organismos - SICIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-slate-800 bg-slate-50 min-h-screen flex flex-col">
+
+    <header class="bg-white border-b border-slate-200 px-6 py-3 flex justify-between items-center sticky top-0 z-20 shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="h-8 w-8 bg-green-800 rounded flex items-center justify-center text-white"><i class="fas fa-university"></i></div>
+            <div><h1 class="font-bold leading-tight">SICIT Organismos</h1></div>
+        </div>
+        <button onclick="app.logout()" class="text-slate-400 hover:text-red-500"><i class="fas fa-power-off"></i></button>
+    </header>
+
+    <main class="flex-grow p-8 max-w-5xl mx-auto w-full fade-in space-y-8 pb-20">
+        
+        <!-- ================= SECCIÓN 1: ARCA (ADUANA ARGENTINA) ================= -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                <h3 class="font-bold text-slate-700 flex items-center gap-2"><i class="fas fa-shield-alt"></i> ARCA (Aduana Argentina)</h3>
+                <span id="status-arca" class="text-xs font-bold bg-slate-200 text-slate-600 px-2 py-1 rounded">En Proceso</span>
+            </div>
+            <div class="p-6 space-y-6">
+                <!-- 1. Canal -->
+                <div>
+                    <p class="text-xs font-bold text-slate-500 uppercase mb-2">1. Asignación de Canal</p>
+                    <div class="flex gap-3">
+                        <button onclick="app.arcaCanal('rojo')" class="flex-1 py-2 border rounded hover:bg-red-50 text-red-600 border-red-200 text-sm font-medium transition">🔴 Rojo</button>
+                        <button onclick="app.arcaCanal('naranja')" class="flex-1 py-2 border rounded hover:bg-orange-50 text-orange-600 border-orange-200 text-sm font-medium transition">🟠 Naranja</button>
+                        <button onclick="app.arcaCanal('verde')" class="flex-1 py-2 border rounded hover:bg-green-50 text-green-600 border-green-200 text-sm font-medium transition">🟢 Verde</button>
+                    </div>
+                </div>
+
+                <!-- 2. Revisión Física -->
+                <div class="border-t pt-4">
+                    <p class="text-xs font-bold text-slate-500 uppercase mb-2">2. Revisión de Carga en Planta</p>
+                    <div class="flex gap-4">
+                        <button onclick="app.arcaInspeccion(true)" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded text-sm font-medium transition"><i class="fas fa-check"></i> Aprobar Control</button>
+                        <button onclick="app.arcaInspeccion(false)" class="flex-1 bg-white border border-red-300 text-red-600 hover:bg-red-50 py-2 rounded text-sm font-medium transition"><i class="fas fa-times"></i> Rechazar</button>
+                    </div>
+                </div>
+
+                <!-- 3. Precinto (Solo si aprobado) -->
+                <div id="arca-precinto-panel" class="hidden border-t pt-4 bg-blue-50 -mx-6 px-6 pb-6 mt-4 border-blue-100">
+                    <p class="text-xs font-bold text-blue-800 uppercase mb-2 pt-4">3. Precintado y Sellado</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="arca-acta-input" placeholder="N° Acta de Precinto (Ej: P-9921)" class="flex-grow p-2 border rounded text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                        <button onclick="app.arcaCargarActa()" class="bg-blue-700 text-white px-4 rounded text-sm hover:bg-blue-800 transition">Cargar Acta</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECCIÓN 2: SENASA (SANIDAD) ================= -->
+        <section class="bg-white rounded-xl shadow-sm border border-green-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-green-50 bg-green-50/50 flex justify-between items-center">
+                <h3 class="font-bold text-green-800 flex items-center gap-2"><i class="fas fa-leaf"></i> SENASA</h3>
+                <span id="badge-senasa" class="text-xs font-bold px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full">Pendiente</span>
+            </div>
+            <div class="p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <p class="font-bold text-slate-800">Control Fitosanitario</p>
+                    <p class="text-xs text-slate-500">Inspección física, documental y emisión de certificado.</p>
+                </div>
+                <button onclick="app.toggleModal('screen-senasa')" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg shadow-sm font-medium transition flex items-center gap-2">
+                    <i class="fas fa-clipboard-list"></i> Gestionar Inspección
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SECCIÓN 3: CONTROL FRONTERIZO ================= -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 bg-slate-50">
+                <h3 class="font-bold text-slate-700 flex items-center gap-2"><i class="fas fa-map-marker-alt text-orange-500"></i> Registro de Vehículo en Frontera</h3>
+            </div>
+            <div class="p-6 grid md:grid-cols-2 gap-6 items-start">
+                <div>
+                    <p class="text-sm text-slate-600 mb-3">Estado del Cruce Fronterizo:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-green-50 transition has-[:checked]:border-green-500 has-[:checked]:bg-green-50">
+                            <input type="radio" name="frontera-status" value="exito" class="w-4 h-4 text-green-600" onclick="app.toggleFronteraMotivo(false)" checked>
+                            <span class="text-sm font-medium text-slate-700">Paso con Éxito</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-red-50 transition has-[:checked]:border-red-500 has-[:checked]:bg-red-50">
+                            <input type="radio" name="frontera-status" value="demora" class="w-4 h-4 text-red-600" onclick="app.toggleFronteraMotivo(true)">
+                            <span class="text-sm font-medium text-slate-700">Demora / Retención</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div id="frontera-motivo-box" class="hidden">
+                    <p class="text-sm text-slate-600 mb-2">Motivo de la Demora:</p>
+                    <textarea id="frontera-motivo" class="w-full p-3 border rounded-lg text-sm focus:ring-2 focus:ring-orange-500 outline-none" rows="3" placeholder="Describa el motivo..."></textarea>
+                </div>
+            </div>
+            <div class="px-6 pb-6">
+                <button onclick="app.fronteraRegistrar()" class="w-full bg-slate-800 text-white py-3 rounded-lg font-medium hover:bg-slate-700 transition">Registrar Evento de Frontera</button>
+            </div>
+        </section>
+
+        <!-- ================= SECCIÓN 4: ADUANA CHILE / SAG ================= -->
+        <section class="bg-white rounded-xl shadow-sm border border-red-100 overflow-hidden opacity-75 hover:opacity-100 transition-opacity">
+            <div class="px-6 py-4 border-b border-red-100 bg-red-50 flex justify-between items-center">
+                <h3 class="font-bold text-red-900 flex items-center gap-2"><i class="fas fa-flag text-red-600"></i> Aduana Chile / SAG</h3>
+                <span id="status-sag" class="text-xs font-bold bg-white text-slate-500 border border-slate-200 px-2 py-1 rounded">Pendiente</span>
+            </div>
+            <div class="p-6 space-y-6">
+                
+                <!-- Generar ZP -->
+                <div class="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-lg shadow-sm">
+                    <div>
+                        <p class="font-bold text-slate-800">Generar ZP (Zona Primaria)</p>
+                        <p class="text-xs text-slate-500">Documento de destinación aduanera chilena.</p>
+                    </div>
+                    <button onclick="app.sagGenerarZP()" id="btn-zp" class="text-sm bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">Generar ZP</button>
+                </div>
+
+                <!-- Revisión y Dictamen -->
+                <div>
+                    <p class="text-xs font-bold text-slate-500 uppercase mb-3">Revisión Documental y Dictamen</p>
+                    <div class="flex gap-2">
+                        <button onclick="app.sagDictamen('aprobado')" class="flex-1 bg-green-100 text-green-800 border border-green-200 py-2 rounded text-sm font-bold hover:bg-green-200 transition"><i class="fas fa-check-circle"></i> APROBADO</button>
+                        <button onclick="app.sagDictamen('revision')" class="flex-1 bg-yellow-100 text-yellow-800 border border-yellow-200 py-2 rounded text-sm font-bold hover:bg-yellow-200 transition"><i class="fas fa-search"></i> A REVISIÓN</button>
+                        <button onclick="app.sagDictamen('rechazado')" class="flex-1 bg-red-100 text-red-800 border border-red-200 py-2 rounded text-sm font-bold hover:bg-red-200 transition"><i class="fas fa-ban"></i> RECHAZADO</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL SENASA (ACTUALIZADO) ================= -->
+    <div id="screen-senasa" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-xl shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="border-b px-6 py-4 flex items-center justify-between sticky top-0 bg-white z-10">
+                <h1 class="font-bold text-lg text-green-800">Control Fitosanitario SENASA</h1>
+                <button onclick="app.toggleModal('screen-senasa')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <!-- Paso 1: Identificación (Simplificado para Organismo) -->
+                <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                    <p class="text-sm text-green-800 font-bold">Solicitud Activa: Lote #99201 (Limón)</p>
+                    <p class="text-xs text-green-600">Exportador: Juan Pérez Exportaciones S.A.</p>
+                </div>
+
+                <!-- Paso 2: Checklist -->
+                <div class="space-y-3">
+                    <h3 class="font-bold text-sm text-slate-700 uppercase">Checklist de Inspección</h3>
+                    <label class="flex items-center gap-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                        <input type="checkbox" id="check-plagas" class="w-5 h-5 text-green-600 rounded focus:ring-green-500">
+                        <span class="text-sm text-slate-700">Ausencia de Plagas Cuarentenarias</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                        <input type="checkbox" id="check-heridas" class="w-5 h-5 text-green-600 rounded focus:ring-green-500">
+                        <span class="text-sm text-slate-700">Sin Heridas Abiertas / Cicatrizadas</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-3 border rounded cursor-pointer hover:bg-slate-50">
+                        <input type="checkbox" id="check-residuos" class="w-5 h-5 text-green-600 rounded focus:ring-green-500">
+                        <span class="text-sm text-slate-700">Cumplimiento Límites Residuos (LMR)</span>
+                    </label>
+                </div>
+
+                <!-- Paso 3: Acciones (Aprobar / Rechazar) -->
+                <div class="grid grid-cols-2 gap-4 pt-4 border-t">
+                    <!-- Rechazar -->
+                    <button onclick="app.toggleModal('senasa-rechazo-panel')" class="bg-white border border-red-200 text-red-600 py-3 rounded-lg font-bold hover:bg-red-50 transition">
+                        Rechazar Control
+                    </button>
+                    <!-- Aprobar -->
+                    <button onclick="app.senasaEmitir()" class="bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 shadow-md transition">
+                        Aprobar y Emitir
+                    </button>
+                </div>
+
+                <!-- Panel de Retroalimentación (Oculto) -->
+                <div id="senasa-rechazo-panel" class="hidden bg-red-50 p-4 rounded-lg border border-red-100 mt-4">
+                    <label class="block text-xs font-bold text-red-800 mb-2">Motivo del Rechazo / Retroalimentación</label>
+                    <textarea id="senasa-feedback" class="w-full p-2 text-sm border border-red-200 rounded bg-white focus:ring-2 focus:ring-red-500 outline-none" rows="3" placeholder="Describa las no conformidades..."></textarea>
+                    <button onclick="app.senasaConfirmarRechazo()" class="w-full mt-2 bg-red-600 text-white py-2 rounded text-sm font-bold hover:bg-red-700">Enviar Notificación de Rechazo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

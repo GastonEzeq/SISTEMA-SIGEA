@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - SICIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-slate-800 bg-slate-100 min-h-screen flex flex-col">
+
+    <header class="bg-slate-800 text-white px-6 py-4 flex justify-between items-center">
+        <h1 class="font-bold text-xl"><i class="fas fa-user-shield mr-2"></i> SICIT Admin</h1>
+        <button onclick="app.logout()" class="hover:text-red-400"><i class="fas fa-power-off"></i> Salir</button>
+    </header>
+
+    <main class="p-8 max-w-5xl mx-auto w-full grid md:grid-cols-2 gap-6">
+        <!-- Tarjetas de Acceso Directo -->
+        <a href="empresa.html" class="bg-white p-6 rounded-xl shadow hover:shadow-md transition border-l-4 border-blue-500 group">
+            <h3 class="font-bold text-lg mb-2 group-hover:text-blue-600">Vista Empresa</h3>
+            <p class="text-sm text-gray-500">Simular carga de documentos por el exportador.</p>
+        </a>
+        <a href="despachante.html" class="bg-white p-6 rounded-xl shadow hover:shadow-md transition border-l-4 border-indigo-500 group">
+            <h3 class="font-bold text-lg mb-2 group-hover:text-indigo-600">Vista Despachante</h3>
+            <p class="text-sm text-gray-500">Simular pagos y permisos aduaneros.</p>
+        </a>
+        <a href="transporte.html" class="bg-white p-6 rounded-xl shadow hover:shadow-md transition border-l-4 border-orange-500 group">
+            <h3 class="font-bold text-lg mb-2 group-hover:text-orange-600">Vista Transporte</h3>
+            <p class="text-sm text-gray-500">Simular logística y estado de viaje.</p>
+        </a>
+        <a href="organismos.html" class="bg-white p-6 rounded-xl shadow hover:shadow-md transition border-l-4 border-green-500 group">
+            <h3 class="font-bold text-lg mb-2 group-hover:text-green-600">Vista Organismos</h3>
+            <p class="text-sm text-gray-500">Simular controles de SENASA y Aduana.</p>
+        </a>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

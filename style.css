@@ -1,0 +1,92 @@
+/* Reset y fuentes base se manejan con Tailwind */
+body { 
+    font-family: 'Inter', system-ui, sans-serif; 
+    background-color: #f8fafc; 
+}
+
+/* Animaciones */
+.fade-in { 
+    animation: fadeIn 0.4s ease-out; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(10px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* Utilidades */
+.hidden-screen { 
+    display: none !important; 
+}
+
+/* Timeline Styles */
+.timeline-step { 
+    position: relative; 
+    z-index: 1; 
+}
+
+.timeline-connector { 
+    position: absolute; 
+    top: 1.25rem; 
+    left: 0; 
+    width: 100%; 
+    height: 2px; 
+    background: #e2e8f0; 
+    z-index: 0; 
+}
+
+.timeline-step.active .timeline-icon { 
+    background-color: #2563EB; 
+    color: white; 
+    border-color: #2563EB; 
+}
+
+.timeline-step.completed .timeline-icon { 
+    background-color: #10B981; 
+    color: white; 
+    border-color: #10B981; 
+}
+
+.timeline-step.completed .timeline-text { 
+    color: #10B981; 
+    font-weight: 600; 
+}
+
+/* Toast Notifications */
+#toast-container { 
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px; 
+    z-index: 100; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+
+.toast { 
+    background: #1e293b; 
+    color: white; 
+    padding: 12px 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); 
+    font-size: 0.9rem; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    opacity: 0; 
+    transform: translateY(20px); 
+    transition: all 0.3s; 
+}
+
+.toast.show { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+.toast.success { 
+    border-left: 4px solid #10B981; 
+}
+
+.toast.error { 
+    border-left: 4px solid #EF4444; 
+}

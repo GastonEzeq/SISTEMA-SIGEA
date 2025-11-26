@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Despachante - SICIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-slate-800 bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="bg-white border-b border-slate-200 px-6 py-3 flex justify-between items-center sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+            <div class="h-8 w-8 bg-indigo-600 rounded flex items-center justify-center text-white"><i class="fas fa-file-contract"></i></div>
+            <div><h1 class="font-bold leading-tight">SICIT Despachante</h1></div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="header-username" class="text-sm font-medium">Usuario</span>
+            <button onclick="app.logout()" class="text-slate-400 hover:text-red-500"><i class="fas fa-power-off"></i></button>
+        </div>
+    </header>
+
+
+
+    <!-- Contenido -->
+    <main class="flex-grow p-8 max-w-5xl mx-auto w-full fade-in">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-slate-800">Gestión Aduanera</h2>
+            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full">Destinación: EC01</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            
+            <!-- COLUMNA 1: DOCUMENTACIÓN Y PAGOS -->
+            <div class="space-y-6">
+                
+                <!-- 1. Permiso de Embarque -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-indigo-500">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-bold text-slate-700">Permiso de Embarque</h3>
+                            <p class="text-xs text-slate-500">Oficialización de destinación.</p>
+                        </div>
+                        <span id="status-permiso" class="text-xs font-bold bg-yellow-100 text-yellow-700 px-2 py-1 rounded">Borrador</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="relative">
+                            <i class="fas fa-hashtag absolute left-3 top-3 text-slate-400"></i>
+                            <input type="text" id="permiso-input" class="w-full pl-10 p-2 border rounded text-sm focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="N° Permiso (Ej: 23001EC01000123A)">
+                        </div>
+                        <button onclick="app.despaOficializar()" id="btn-oficializar" class="w-full bg-indigo-50 text-indigo-600 border border-indigo-200 hover:bg-indigo-100 font-medium py-2 rounded transition text-sm flex justify-center gap-2">
+                            <i class="fas fa-cloud-upload-alt"></i> Oficializar y Cargar PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Pago de Aranceles -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-green-500">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-bold text-slate-700">Derechos de Exportación</h3>
+                            <p class="text-xs text-slate-500">Liquidación L-9921</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-lg text-slate-800">$ 150.000</p>
+                            <p class="text-[10px] text-slate-400 uppercase">Pesos Argentinos</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="app.despaPagar()" id="btn-pago" class="w-full bg-green-600 text-white hover:bg-green-700 font-bold py-3 rounded-lg shadow-sm transition text-sm flex justify-center items-center gap-2">
+                        <i class="fas fa-money-bill-wave"></i> GENERAR VEP Y PAGAR
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- COLUMNA 2: SERVICIOS Y COORDINACIÓN -->
+            <div class="space-y-6">
+                
+                <!-- 3. Solicitud de Servicios (NUEVO) -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                        <i class="fas fa-calendar-alt text-orange-500"></i> Solicitud de Servicios
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">Solicitar presencia de agentes de Aduana para control en planta.</p>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase">Fecha Preferida</label>
+                            <input type="date" id="servicio-fecha" class="w-full p-2 border rounded text-sm text-slate-600">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase">Turno</label>
+                            <select id="servicio-turno" class="w-full p-2 border rounded text-sm text-slate-600 bg-white">
+                                <option>Mañana (08:00 - 12:00)</option>
+                                <option>Tarde (13:00 - 17:00)</option>
+                                <option>Servicio Extraordinario</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="app.despaSolicitarServicio()" id="btn-servicio" class="w-full bg-white border border-slate-300 text-slate-700 hover:border-orange-500 hover:text-orange-600 py-2 rounded transition text-sm font-medium">
+                        Confirmar Solicitud
+                    </button>
+                </div>
+
+                <!-- Resumen de Estado -->
+                <div class="bg-slate-100 p-4 rounded-xl border border-slate-200">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase mb-2">Estado del Trámite</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between">
+                            <span>Permiso:</span>
+                            <span id="resumen-permiso" class="text-slate-400"><i class="fas fa-clock"></i> Pendiente</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Aranceles:</span>
+                            <span id="resumen-pago" class="text-slate-400"><i class="fas fa-clock"></i> Pendiente</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Servicio Aduana:</span>
+                            <span id="resumen-servicio" class="text-slate-400"><i class="fas fa-clock"></i> Pendiente</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
